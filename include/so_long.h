@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:28:34 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/17 21:12:32 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/18 15:16:12 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,14 @@ char	**copy_map(t_map *map);
 void	free_map(t_map *map);
 void	free_split_elt(char **a);
 void	explore(char **map, int x, int y);
-
+//map_utils1.c
+void	print_map(char **map);
+int		fill_map(t_map *map);
+int		open_file(char *file, t_map *map);
+int		is_ber_file(char *s);
+//map_utils2.c
+void	set_player_pos(t_map *map, int x, int y);
+void	set_nb_lines(t_map *map);
+//graphics
+int		init_window(void);
 #endif

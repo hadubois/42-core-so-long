@@ -1,20 +1,29 @@
-NAME= so_long
-
+NAME = so_long
+# Répertoires
 SRCDIR = src
 OBJDIR = obj
 INCDIR = include
-INCLIB=$(INC)/../lib
 
-LIBFTDIR = $(SRCDIR)/libft/
-GNLDIR = $(SRCDIR)/get_next_line/
-PRINTF_DIR = $(SRCDIR)/ft_printf/
+# Sous-dossiers
+CHECKERDIR = $(SRCDIR)/map_checker/
+UTILSDIR = $(SRCDIR)/utils/
+GRAPHICSDIR = $(SRCDIR)/graphics/
 
-SRC = ./src/main.c ./src/is_map_ok.c ./src/free_all.c ./src/find_path.c
+# Sources et objets
+CHECKER_SRC = $(CHECKERDIR)find_path.c $(CHECKERDIR)is_map_ok.c\
+			  $(CHECKERDIR)map_utils1.c $(CHECKERDIR)map_utils2.c
+UTILS_SRC = $(UTILSDIR)free_all.c
+GRAPHICS_SRC = $(GRAPHICSDIR)file.c
+
+SRC = $(SRCDIR)/main.c $(CHECKER_SRC) $(UTILS_SRC) $(GRAPHICS_SRC)
 OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
-CC = gcc
-CFLAGS= -Wall -Wextra -Werror -I$(INC) -O3 -I.. -g
-LFLAGS = -L.. -lmlx -L$(INCLIB) -lXext -lX11 -lm
+# Options de compilation
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+LFLAGS = -L/usr/local/lib -lmlx -lXext -lX11 -lm
+
+UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
 	# mac
 	CC = clang
@@ -27,6 +36,7 @@ else
 	LFLAGS += -lbsd
 endif
 
+# Règles
 all: $(NAME)
 
 $(NAME): $(OBJ)
