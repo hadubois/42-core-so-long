@@ -13,7 +13,7 @@ GRAPHICSDIR = $(SRCDIR)/graphics/
 CHECKER_SRC = $(CHECKERDIR)find_path.c $(CHECKERDIR)is_map_ok.c\
 			  $(CHECKERDIR)map_utils1.c $(CHECKERDIR)map_utils2.c
 UTILS_SRC = $(UTILSDIR)free_all.c
-GRAPHICS_SRC = $(GRAPHICSDIR)file.c
+GRAPHICS_SRC = $(GRAPHICSDIR)set_display.c $(GRAPHICSDIR)handle_key.c
 
 SRC = $(SRCDIR)/main.c $(CHECKER_SRC) $(UTILS_SRC) $(GRAPHICS_SRC)
 OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)

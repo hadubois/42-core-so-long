@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:28:34 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/18 15:16:12 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 10:46:17 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,16 +24,31 @@
 
 typedef struct s_map
 {
+	int		fd;
 	char	**map;
 	size_t	width;
 	size_t	height;
-	int		player_x;
-	int		player_y;
-	int		fd;
 	int		c;
 	int		e;
 	int		p;
+	int		player_x;
+	int		player_y;
 }	t_map;
+
+typedef struct s_params
+{
+	t_map	*map;
+	void	*mlx;
+	void	*win;
+	void	*wall_img;
+	void	*floor_img;
+	void	*exit_img;
+	void	*player_img;
+	void	*collectible_img;
+	void	*bg;
+	char	*addr;
+	int		moves;
+}	t_params;
 
 int		is_ber_file(char *s);
 int		is_possible(char **map);
@@ -41,6 +56,7 @@ int		is_map_ok(char *s, t_map *map);
 char	**copy_map(t_map *map);
 void	free_map(t_map *map);
 void	free_split_elt(char **a);
+void	cleanup(t_params *params);
 void	explore(char **map, int x, int y);
 //map_utils1.c
 void	print_map(char **map);
@@ -51,5 +67,9 @@ int		is_ber_file(char *s);
 void	set_player_pos(t_map *map, int x, int y);
 void	set_nb_lines(t_map *map);
 //graphics
-int		init_window(void);
+int		exit_game(t_params *params);
+int		init_window(t_params *params);
+int		load_textures(t_params *params);
+int		handle_key(int keycode, t_params *params);
+void	draw_map(t_params *params);
 #endif

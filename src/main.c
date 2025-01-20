@@ -6,15 +6,31 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:27:32 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/18 15:20:36 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 10:57:36 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/so_long.h"
 
+void	init_params(t_map *map, t_params *params)
+{
+	params->map = map;
+	params->bg = NULL;
+	params->mlx = NULL;
+	params->win = NULL;
+	params->player_img = NULL;
+	params->collectible_img = NULL;
+	params->exit_img = NULL;
+	params->wall_img = NULL;
+	params->floor_img = NULL;
+	params->addr = NULL;
+	params->moves = 0;
+}
+
 int	main(int ac, char *av[])
 {
-	t_map	*map;
+	t_map		*map;
+	t_params	*params;
 
 	ft_printf("------------------------------------------\n");
 	map = malloc(sizeof(t_map));
@@ -29,7 +45,12 @@ int	main(int ac, char *av[])
 		return (free_map(map), ft_printf("Error\n(file name)\n"), EXIT_FAILURE);
 	if (!is_map_ok(av[1], map))
 		return (free_map(map), ft_printf("Error\n(map)\n"), EXIT_FAILURE);
-	free_map(map);
 	ft_printf("------------------------------------------\n");
+	params = malloc(sizeof(t_params));
+	if (!params)
+		return (free_map(map), EXIT_FAILURE);
+	init_params(map, params);
+	init_window(params);
+	free(params);
 	return (EXIT_SUCCESS);
 }

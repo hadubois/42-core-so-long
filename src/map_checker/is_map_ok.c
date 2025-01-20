@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 20:36:55 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/17 21:02:24 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/19 15:54:26 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ int	handle_items_pos(t_map *map)
 			if (map->map[i][j] == 'P')
 			{
 				map->p++;
-				set_player_pos(map, i, j);
+				set_player_pos(map, j, i);
 			}
 			j++;
 		}
@@ -114,7 +114,7 @@ int	is_map_ok(char *s, t_map *map)
 	map_cpy = copy_map(map);
 	explore(map_cpy, map->player_x, map->player_y);
 	if (!is_possible(map_cpy))
-		return (printf("kapout\n"), 0);
+		return (free_split_elt(map_cpy), printf("kapout\n"), 0);
 	ft_printf("Map O.K :)\n");
 	free_split_elt(map_cpy);
 	return (1);
