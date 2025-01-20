@@ -6,35 +6,38 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:12:27 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 11:16:11 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 11:35:11 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/so_long.h"
 
-void	fill_background(void *img, int width, int height, int color)
+int	fill_background(t_params *params, int width, int height, unsigned int color)
 {
 	char	*pixel;
-	int		y;
-	int		x;
 	char	*addr;
-	int		bits_per_pixel;
-	int		line_length;
-	int		endian;
+	int		x;
+	int		y;
 
-	addr = mlx_get_data_addr(img, &bits_per_pixel, &line_length, &endian);
+	addr = params->addr;
+	addr = mlx_get_data_addr(params->bg, &params->bits_per_pixel,
+			&params->line_length, &params->endian);
+	if (!addr)
+		return (0);
 	y = 0;
 	while (y < height)
 	{
 		x = 0;
 		while (x < width)
 		{
-			pixel = addr + (y * line_length + x * (bits_per_pixel / 8));
+			pixel = addr + (y * params->line_length + x
+					* (params->bits_per_pixel / 8));
 			*(unsigned int *)pixel = color;
 			x++;
 		}
 		y++;
 	}
+	return (1);
 }
 
 int	load_textures(t_params *params)
@@ -61,11 +64,8 @@ int	load_textures(t_params *params)
 	return (1);
 }
 
-void draw_map(t_params *params)
+void	draw_map(t_params *params, size_t y, size_t x)
 {
-	size_t	x;
-	size_t	y;
-
 	mlx_put_image_to_window(params->mlx, params->win, params->bg, 0, 0);
 	y = 0;
 	while (y < params->map->height)
@@ -73,18 +73,18 @@ void draw_map(t_params *params)
 		x = 0;
 		while (x < params->map->width)
 		{
-			if (params->map->map[y][x] == '1') // Mur
+			if (params->map->map[y][x] == '1')
 				mlx_put_image_to_window(params->mlx, params->win,
-						params->wall_img, x * 64, y * 64);
-			else if (params->map->map[y][x] == 'C') // Collectible
+					params->wall_img, x * 64, y * 64);
+			else if (params->map->map[y][x] == 'C')
 				mlx_put_image_to_window(params->mlx, params->win,
-						params->collectible_img, x * 64, y * 64);
-			else if (params->map->map[y][x] == 'E') // Sortie
+					params->collectible_img, x * 64, y * 64);
+			else if (params->map->map[y][x] == 'E')
 				mlx_put_image_to_window(params->mlx, params->win,
-						params->exit_img, x * 64, y * 64);
-			else if (params->map->map[y][x] == 'P') // Joueur
+					params->exit_img, x * 64, y * 64);
+			else if (params->map->map[y][x] == 'P')
 				mlx_put_image_to_window(params->mlx, params->win,
-						params->player_img, x * 64, y * 64);
+					params->player_img, x * 64, y * 64);
 			x++;
 		}
 		y++;
@@ -94,14 +94,22 @@ void draw_map(t_params *params)
 int	init_window(t_params *params)
 {
 	params->mlx = mlx_init();
+	if (!params->mlx)
+		return (0);
 	params->win = mlx_new_window(params->mlx, (params->map->width - 1) * 64,
 			params->map->height * 64, "./so_long");
+	if (!params->win)
+		return (0);
 	params->bg = mlx_new_image(params->mlx, (params->map->width - 1) * 64,
 			params->map->height * 64);
-	fill_background(params->bg, (params->map->width - 1) * 64,
-			params->map->height * 64, 0x87CEEB);
-	load_textures(params);
-	draw_map(params);
+	if (!params->bg)
+		return (0);
+	if (!fill_background(params, (params->map->width - 1) * 64,
+			params->map->height * 64, 0x87CEEB))
+		return (0);
+	if (!load_textures(params))
+		return (0);
+	draw_map(params, 0, 0);
 	mlx_hook(params->win, 2, 1L << 0, handle_key, params);
 	mlx_hook(params->win, 17, 0, exit_game, params);
 	mlx_loop(params->mlx);

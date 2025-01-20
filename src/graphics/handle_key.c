@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 10:40:20 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 10:44:14 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 11:51:11 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	exit_game(t_params *params)
 {
 	cleanup(params);
-	exit(ft_printf("FIN_X\n"));
+	exit(ft_printf("EXIT_GAME\n(with mouse)\n"));
 	return (1);
 }
 
@@ -32,8 +32,10 @@ void	move_player(t_params *params, int new_x, int new_y)
 	{
 		if (params->map->c == 0)
 		{
+			ft_printf("The WINNER is...\n...you!\nWith [%d] move(s).\n",
+				params->moves++ + 1);
 			cleanup(params);
-			exit(ft_printf("a bientot...\n"));
+			exit(1);
 		}
 		return ;
 	}
@@ -41,15 +43,15 @@ void	move_player(t_params *params, int new_x, int new_y)
 	params->map->player_x = new_x;
 	params->map->player_y = new_y;
 	params->map->map[new_y][new_x] = 'P';
-	ft_printf("nb of moves [%d]\n", params->moves++ + 1);
+	ft_printf("You did [%d] move(s)\n", params->moves++ + 1);
 	mlx_clear_window(params->mlx, params->win);
-	draw_map(params);
+	draw_map(params, 0, 0);
 }
 
 int	handle_key(int keycode, t_params *params)
 {
 	if (keycode == 65307)
-		exit(ft_printf("END_GAME\n"));
+		exit(ft_printf("EXIT_GAME\n(with esc key)\n"));
 	if (keycode == 119)
 		move_player(params, params->map->player_x, params->map->player_y - 1);
 	if (keycode == 97)

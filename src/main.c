@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:27:32 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 10:57:36 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 11:37:04 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ int	main(int ac, char *av[])
 	if (!params)
 		return (free_map(map), EXIT_FAILURE);
 	init_params(map, params);
-	init_window(params);
+	if (!init_window(params))
+		free_map(map);
 	free(params);
 	return (EXIT_SUCCESS);
 }

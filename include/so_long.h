@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:28:34 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 10:46:17 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 11:34:44 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,9 @@ typedef struct s_params
 	void	*collectible_img;
 	void	*bg;
 	char	*addr;
+	int		bits_per_pixel;
+	int		line_length;
+	int		endian;
 	int		moves;
 }	t_params;
 
@@ -71,5 +74,5 @@ int		exit_game(t_params *params);
 int		init_window(t_params *params);
 int		load_textures(t_params *params);
 int		handle_key(int keycode, t_params *params);
-void	draw_map(t_params *params);
+void	draw_map(t_params *params, size_t y, size_t x);
 #endif

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map_utils.c                                        :+:      :+:    :+:   */
+/*   map_utils1.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:03:09 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/18 15:03:40 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 12:15:37 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,6 @@ void	print_map(char **map)
 	ft_printf("\n");
 }
 
-//rendre solide
 int	fill_map(t_map *map)
 {
 	char	*line;
@@ -94,6 +93,8 @@ int	fill_map(t_map *map)
 	if (bigline)
 	{
 		map->map = ft_split(bigline, '^');
+		if (!map->map)
+			return (0);
 		free(bigline);
 	}
 	return (1);
