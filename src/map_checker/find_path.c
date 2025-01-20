@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 21:12:58 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/19 15:50:56 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 16:50:35 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,11 @@ char	**copy_map(t_map *map)
 
 void	explore(char **map, int x, int y)
 {
-	if (!map[x] || !map[x][y] || map[x][y] == '1')
+	if (!map[y] || !map[y][x] || map[y][x] == '1')
 		return ;
-	if (map[x][y] == 'X')
+	if (map[y][x] == 'X')
 		return ;
-	map[x][y] = 'X';
+	map[y][x] = 'X';
 	explore(map, x, y + 1);
 	explore(map, x, y - 1);
 	explore(map, x + 1, y);

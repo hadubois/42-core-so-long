@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 20:36:55 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 13:52:50 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 16:54:11 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,8 @@ int	is_map_ok(char *s, t_map *map)
 	if (!open_file(s, map))
 		return (0);
 	if (!fill_map(map))
-		return (0);
+		return (close(map->fd), 0);
+	close (map->fd);
 	if (!map->map)
 		return (0);
 	if (!is_rectangle(map))
@@ -111,6 +112,8 @@ int	is_map_ok(char *s, t_map *map)
 	if (!is_outline(map))
 		return (0);
 	map_cpy = copy_map(map);
+	if (!map_cpy)
+		return (0);
 	explore(map_cpy, map->player_x, map->player_y);
 	if (!is_possible(map_cpy))
 		return (free_split_elt(map_cpy), 0);
