@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:03:09 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 12:15:37 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 13:53:51 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,7 @@ int	open_file(char *file, t_map *map)
 
 	fd = open(file, O_RDONLY);
 	if (fd < 0)
-		return (ft_printf("Error\n(can't open file\n"), 0);
+		return (0);
 	map->fd = fd;
 	return (1);
 }

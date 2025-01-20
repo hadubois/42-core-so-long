@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 10:40:20 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 11:51:11 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 14:19:38 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,19 @@ int	exit_game(t_params *params)
 	cleanup(params);
 	exit(ft_printf("EXIT_GAME\n(with mouse)\n"));
 	return (1);
+}
+
+void	print_moves(t_params *params, int state)
+{
+	if (state == 0)
+		ft_printf("You made [%d] ", params->moves++ + 1);
+	else
+		ft_printf("\nThe WINNER is...\n...you!\nWith [%d] ",
+			params->moves++ + 1);
+	if (params->moves > 1)
+		ft_printf("moves.\n");
+	else
+		ft_printf("move.\n");
 }
 
 void	move_player(t_params *params, int new_x, int new_y)
@@ -32,8 +45,7 @@ void	move_player(t_params *params, int new_x, int new_y)
 	{
 		if (params->map->c == 0)
 		{
-			ft_printf("The WINNER is...\n...you!\nWith [%d] move(s).\n",
-				params->moves++ + 1);
+			print_moves(params, 1);
 			cleanup(params);
 			exit(1);
 		}
@@ -43,7 +55,7 @@ void	move_player(t_params *params, int new_x, int new_y)
 	params->map->player_x = new_x;
 	params->map->player_y = new_y;
 	params->map->map[new_y][new_x] = 'P';
-	ft_printf("You did [%d] move(s)\n", params->moves++ + 1);
+	print_moves(params, 0);
 	mlx_clear_window(params->mlx, params->win);
 	draw_map(params, 0, 0);
 }

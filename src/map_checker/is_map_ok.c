@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 20:36:55 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/19 15:54:26 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/20 13:52:50 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	is_rectangle(t_map *map)
 	while (map->map[i])
 	{
 		if (ft_strlen(map->map[i]) != map->width)
-			return (ft_printf("not rectangle\n"), 0);
+			return (0);
 		++i;
 	}
 	return (1);
@@ -52,7 +52,7 @@ int	handle_items_pos(t_map *map)
 		++i;
 	}
 	if (map->c < 1 || map->p != 1 || map->e != 1)
-		return (printf("couille dans le pate\n"), 0);
+		return (0);
 	return (1);
 }
 
@@ -103,19 +103,17 @@ int	is_map_ok(char *s, t_map *map)
 		return (0);
 	if (!map->map)
 		return (0);
-	print_map(map->map);
 	if (!is_rectangle(map))
 		return (0);
 	if (!handle_items_pos(map))
 		return (0);
 	set_nb_lines(map);
 	if (!is_outline(map))
-		return (ft_printf("Outline K.O\n"), 0);
+		return (0);
 	map_cpy = copy_map(map);
 	explore(map_cpy, map->player_x, map->player_y);
 	if (!is_possible(map_cpy))
-		return (free_split_elt(map_cpy), printf("kapout\n"), 0);
-	ft_printf("Map O.K :)\n");
+		return (free_split_elt(map_cpy), 0);
 	free_split_elt(map_cpy);
 	return (1);
 }
