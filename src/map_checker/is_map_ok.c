@@ -48,8 +48,9 @@ int	handle_items_pos(t_map *map)
 	while (map->map[i])
 	{
 		j = 0;
-		while (map->map[i][j])
+		while (map->map[i][j] && map->map[i][j] != '\n')
 		{
+			printf("x%d, y%d : %c\n", i, j, map->map[i][j]);
 			if (map->map[i][j] == 'C')
 				map->c++;
 			else if (map->map[i][j] == 'E')
@@ -65,7 +66,7 @@ int	handle_items_pos(t_map *map)
 				continue ;
 			}
 			else
-				return (0);
+				return (perror("charactere non reconnu\n"), 0);
 			j++;
 		}
 		++i;
