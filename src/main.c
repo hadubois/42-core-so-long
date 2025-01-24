@@ -33,6 +33,9 @@ int	main(int ac, char *av[])
 	t_params	*params;
 
 	map = malloc(sizeof(t_map));
+	if (!map)
+		return (EXIT_FAILURE);
+	map->map = NULL;
 	map->p = 0;
 	map->c = 0;
 	map->e = 0;

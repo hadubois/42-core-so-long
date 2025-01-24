@@ -6,21 +6,33 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/17 20:36:55 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 16:54:11 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/24 14:02:18 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/so_long.h"
 
+size_t	lenwinoeof(char *str)
+{
+	int	i;
+
+	i = 0;
+	while (str[i])
+	++i;
+	if (str[i - 1] == '\n')
+	i--;
+	return (i);
+}
 int	is_rectangle(t_map *map)
 {
 	int	i;
 
 	i = 0;
-	map->width = ft_strlen(map->map[i]);
+	map->width = lenwinoeof(map->map[i]);
 	while (map->map[i])
 	{
-		if (ft_strlen(map->map[i]) != map->width)
+		printf("%d %ld\n", i, lenwinoeof(map->map[i]));
+		if (lenwinoeof(map->map[i]) != map->width)
 			return (0);
 		++i;
 	}
@@ -40,13 +52,20 @@ int	handle_items_pos(t_map *map)
 		{
 			if (map->map[i][j] == 'C')
 				map->c++;
-			if (map->map[i][j] == 'E')
+			else if (map->map[i][j] == 'E')
 				map->e++;
-			if (map->map[i][j] == 'P')
+			else if (map->map[i][j] == 'P')
 			{
 				map->p++;
 				set_player_pos(map, j, i);
 			}
+			else if (map->map[i][j] == '0' || map->map[i][j] == '1')
+			{
+				j++;
+				continue ;
+			}
+			else
+				return (0);
 			j++;
 		}
 		++i;
@@ -61,10 +80,11 @@ int	is_horizontal_wall(char *s)
 	size_t	i;
 	size_t	len;
 
-	len = ft_strlen(s);
+	len = lenwinoeof(s);
 	i = 0;
-	while (s[i] && i < len - 1)
+	while (s[i] && i < len)
 	{
+		printf("%c ", s[i]);
 		if (s[i] != '1')
 			return (0);
 		++i;
@@ -78,15 +98,16 @@ int	is_outline(t_map *map)
 	size_t	nb_lines;
 
 	nb_lines = map->height;
+	printf("nb of lines %ld\n", nb_lines);
 	i = 0;
 	while (i < nb_lines)
 	{
 		if ((i == 0 || i == nb_lines - 1) && !is_horizontal_wall(map->map[i]))
-			return (0);
+			return (perror("up or down line\n"), 0);
 		else
 		{
-			if (map->map[i][0] != '1' || map->map[i][map->width - 2] != '1')
-				return (0);
+			if (map->map[i][0] != '1' || map->map[i][map->width - 1] != '1')
+				return (perror("side\n"), 0);
 		}
 		++i;
 	}
@@ -98,22 +119,22 @@ int	is_map_ok(char *s, t_map *map)
 	char	**map_cpy;
 
 	if (!open_file(s, map))
-		return (0);
+		return (perror("openning file\n"), 0);
 	if (!fill_map(map))
 		return (close(map->fd), 0);
 	close (map->fd);
 	if (!map->map)
 		return (0);
 	if (!is_rectangle(map))
-		return (0);
+		return (perror("not rectangle\n"), 0);
 	if (!handle_items_pos(map))
-		return (0);
+		return (perror("items K.O\n"), 0);
 	set_nb_lines(map);
 	if (!is_outline(map))
-		return (0);
+		return (perror("outline k.o\n"), 0);
 	map_cpy = copy_map(map);
 	if (!map_cpy)
-		return (0);
+		return (perror("fail map_cpy\n"), 0);
 	explore(map_cpy, map->player_x, map->player_y);
 	if (!is_possible(map_cpy))
 		return (free_split_elt(map_cpy), 0);

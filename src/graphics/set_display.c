@@ -96,15 +96,15 @@ int	init_window(t_params *params)
 	params->mlx = mlx_init();
 	if (!params->mlx)
 		return (0);
-	params->win = mlx_new_window(params->mlx, (params->map->width - 1) * 64,
+	params->win = mlx_new_window(params->mlx, (params->map->width) * 64,
 			params->map->height * 64, "./so_long");
 	if (!params->win)
 		return (0);
-	params->bg = mlx_new_image(params->mlx, (params->map->width - 1) * 64,
+	params->bg = mlx_new_image(params->mlx, (params->map->width) * 64,
 			params->map->height * 64);
 	if (!params->bg)
 		return (0);
-	if (!fill_background(params, (params->map->width - 1) * 64,
+	if (!fill_background(params, (params->map->width) * 64,
 			params->map->height * 64, 0x87CEEB))
 		return (0);
 	if (!load_textures(params))

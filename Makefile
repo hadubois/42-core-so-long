@@ -17,8 +17,8 @@ SRC = $(SRCDIR)/main.c $(CHECKER_SRC) $(UTILS_SRC) $(GRAPHICS_SRC)
 OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror
-LFLAGS = -L/usr/local/lib -lmlx -lXext -lX11 -lm
+CFLAGS = -Wall -Wextra -Werror -g
+LFLAGS = -L./libmlx -lmlx -lXext -lX11 -lm
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
@@ -46,7 +46,7 @@ clean:
 	rm -rf $(OBJDIR)
 
 fclean: clean
-	rm -f $(NAME)
+	rm -f $(NAME
 
 re: fclean all
 
