@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:28:34 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/24 11:38:33 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/25 18:44:58 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <unistd.h>
 # include <stdio.h>
 # include <fcntl.h>
-# include "mlx.h"
+# include "../libmlx/mlx.h"
 # include "libft.h"
 # include "get_next_line.h"
 # include "ft_printf.h"
@@ -55,17 +55,20 @@ typedef struct s_params
 
 int		is_ber_file(char *s);
 int		is_possible(char **map);
-int		is_map_ok(char *s, t_map *map);
+int		is_map_ok(t_map *map);
 char	**copy_map(t_map *map);
 void	free_map(t_map *map);
 void	free_split_elt(char **a);
 void	cleanup(t_params *params);
 void	explore(char **map, int x, int y);
+size_t	lenwinoeof(char *str);
 //map_utils1.c
 void	print_map(char **map);
 int		fill_map(t_map *map);
 int		open_file(char *file, t_map *map);
 int		is_ber_file(char *s);
+int		is_outline(t_map *map);
+int		handle_items_pos(t_map *map);
 //map_utils2.c
 void	set_player_pos(t_map *map, int x, int y);
 void	set_nb_lines(t_map *map);

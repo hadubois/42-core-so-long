@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 10:40:20 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 14:19:38 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/25 18:15:25 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,10 @@ void	move_player(t_params *params, int new_x, int new_y)
 int	handle_key(int keycode, t_params *params)
 {
 	if (keycode == 65307)
+	{
+		cleanup(params);
 		exit(ft_printf("EXIT_GAME\n(with esc key)\n"));
+	}
 	if (keycode == 119)
 		move_player(params, params->map->player_x, params->map->player_y - 1);
 	if (keycode == 97)
