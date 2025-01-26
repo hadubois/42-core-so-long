@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:12:27 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/20 11:35:11 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/26 13:55:55 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,16 +75,16 @@ void	draw_map(t_params *params, size_t y, size_t x)
 		{
 			if (params->map->map[y][x] == '1')
 				mlx_put_image_to_window(params->mlx, params->win,
-					params->wall_img, x * 64, y * 64);
+					params->wall_img, x * 128, y * 128);
 			else if (params->map->map[y][x] == 'C')
 				mlx_put_image_to_window(params->mlx, params->win,
-					params->collectible_img, x * 64, y * 64);
+					params->collectible_img, x * 128, y * 128);
 			else if (params->map->map[y][x] == 'E')
 				mlx_put_image_to_window(params->mlx, params->win,
-					params->exit_img, x * 64, y * 64);
+					params->exit_img, x * 128, y * 128);
 			else if (params->map->map[y][x] == 'P')
 				mlx_put_image_to_window(params->mlx, params->win,
-					params->player_img, x * 64, y * 64);
+					params->player_img, x * 128, y * 128);
 			x++;
 		}
 		y++;
@@ -96,16 +96,16 @@ int	init_window(t_params *params)
 	params->mlx = mlx_init();
 	if (!params->mlx)
 		return (0);
-	params->win = mlx_new_window(params->mlx, (params->map->width) * 64,
-			params->map->height * 64, "./so_long");
+	params->win = mlx_new_window(params->mlx, (params->map->width) * 128,
+			params->map->height * 128, "./so_long");
 	if (!params->win)
 		return (0);
-	params->bg = mlx_new_image(params->mlx, (params->map->width) * 64,
-			params->map->height * 64);
+	params->bg = mlx_new_image(params->mlx, (params->map->width) * 128,
+			params->map->height * 128);
 	if (!params->bg)
 		return (0);
-	if (!fill_background(params, (params->map->width) * 64,
-			params->map->height * 64, 0x87CEEB))
+	if (!fill_background(params, (params->map->width) * 128,
+			params->map->height * 128, 0x5a4bdc))
 		return (0);
 	if (!load_textures(params))
 		return (0);

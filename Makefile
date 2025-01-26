@@ -18,7 +18,7 @@ OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -g
-LFLAGS = -L./libmlx -lmlx -lXext -lX11 -lm
+LFLAGS = -L./minilibx-linux -lmlx -lXext -lX11 -lm
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
