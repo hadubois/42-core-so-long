@@ -1,5 +1,9 @@
 NAME = so_long
 
+RESET   = \033[0m
+GREEN   = \033[32m
+RED     = \033[31m
+
 SRCDIR = src
 OBJDIR = obj
 INCDIR = include
@@ -37,18 +41,23 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	@ cd $(LIBFTDIR) && echo "///////////////////////////in////////////\n\n" && make
-	$(CC) -o $(NAME) $(OBJ) -L./lib/libft -lft $(LFLAGS)
+	@ cd $(LIBFTDIR) && make
+	@ $(CC) -o $(NAME) $(OBJ) -L./lib/libft -lft $(LFLAGS)
+	@ echo "SO_LONG $(GREEN)READY$(RESET)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) -I$(INCDIR) -c $< -o $@
+	@ $(CC) $(CFLAGS) -I$(INCDIR) -c $< -o $@
 
 clean:
-	rm -rf $(OBJDIR)
+	@ cd $(LIBFTDIR) && make clean
+	@ rm -rf $(OBJDIR)
+	@ echo "clean $(GREEN)O.K$(RESET)"
 
 fclean: clean
-	rm -f $(NAME)
+	@ cd $(LIBFTDIR) && make fclean
+	@ rm -f $(NAME)
+	@ echo "fclean $(GREEN)O.K$(RESET)"
 
 re: fclean all
 

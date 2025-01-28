@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:03:09 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/25 18:46:11 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 15:34:15 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,11 @@ int	handle_items_pos(t_map *map)
 		{
 			if (!is_valid_item(map->map[i][j], map))
 				return (0);
+			if (map->map[i][j] == 'E')
+			{
+				map->exit_x = j;
+				map->exit_y = i;
+			}
 			if (map->map[i][j] == 'P')
 				set_player_pos(map, j, i);
 			j++;

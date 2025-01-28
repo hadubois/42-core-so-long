@@ -1,16 +1,17 @@
 NAME = libft.a
 
-# Répertoires
+RESET   = \033[0m
+GREEN   = \033[32m
+RED     = \033[31m
+
 SRCDIR = src
 OBJDIR = obj
 INCDIR = include
 
-# Sous-dossiers
 LIBFTDIR = $(SRCDIR)/libft/
 GNLDIR = $(SRCDIR)/get_next_line/
 PRINTF_DIR = $(SRCDIR)/ft_printf/
 
-# Sources et objets
 LIBFT_SRC = $(LIBFTDIR)ft_isalpha.c $(LIBFTDIR)ft_isdigit.c $(LIBFTDIR)ft_isalnum.c $(LIBFTDIR)ft_isascii.c \
 			$(LIBFTDIR)ft_isprint.c $(LIBFTDIR)ft_strlen.c $(LIBFTDIR)ft_memset.c $(LIBFTDIR)ft_bzero.c \
 			$(LIBFTDIR)ft_memcpy.c $(LIBFTDIR)ft_memmove.c $(LIBFTDIR)ft_strlcpy.c $(LIBFTDIR)ft_strlcat.c \
@@ -26,26 +27,27 @@ PRINTF_SRC = $(PRINTF_DIR)ft_printf.c $(PRINTF_DIR)ft_utils.c
 SRC = $(LIBFT_SRC) $(GNL_SRC) $(PRINTF_SRC)
 OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
-# Options de compilation
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror
 AR = ar rcs
 
-# Règles
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(AR) $(NAME) $(OBJ)
+	@ $(AR) $(NAME) $(OBJ)
+	@ echo "libft $(GREEN)O.K$(RESET)"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
-	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) -I$(INCDIR) -c $< -o $@
+	@ mkdir -p $(@D)
+	@ $(CC) $(CFLAGS) -I$(INCDIR) -c $< -o $@
 
 clean:
-	rm -rf $(OBJDIR)
+	@ rm -rf $(OBJDIR)
+	@ echo "clean libft $(GREEN)O.K$(RESET)"
 
 fclean: clean
-	rm -f $(NAME)
+	@ echo "fclean libft $(GREEN)O.K$(RESET)"
+	@ rm -f $(NAME)
 
 re: fclean all
 

@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/20 10:40:20 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/25 18:15:25 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 16:00:57 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,12 @@ void	print_moves(t_params *params, int state)
 		ft_printf("moves.\n");
 	else
 		ft_printf("move.\n");
+	if (state != 0)
+	{
+		ft_printf("====================CREDITS====================\n");
+		ft_printf("\nGraphisme                              UwU :)\n\n");
+		ft_printf("===============================================\n");
+	}
 }
 
 void	move_player(t_params *params, int new_x, int new_y)
@@ -41,15 +47,12 @@ void	move_player(t_params *params, int new_x, int new_y)
 		params->map->c--;
 		params->map->map[new_y][new_x] = '0';
 	}
-	if (params->map->map[new_y][new_x] == 'E')
+	if (params->map->exit_x == new_x && params->map->exit_y == new_y
+		&& params->map->c == 0)
 	{
-		if (params->map->c == 0)
-		{
-			print_moves(params, 1);
-			cleanup(params);
-			exit(1);
-		}
-		return ;
+		print_moves(params, 1);
+		cleanup(params);
+		exit(1);
 	}
 	params->map->map[params->map->player_y][params->map->player_x] = '0';
 	params->map->player_x = new_x;

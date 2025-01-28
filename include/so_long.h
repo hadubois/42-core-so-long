@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:28:34 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/28 09:41:31 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 15:20:13 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ typedef struct s_map
 	int		p;
 	int		player_x;
 	int		player_y;
+	int		exit_x;
+	int		exit_y;
 }	t_map;
 
 typedef struct s_params

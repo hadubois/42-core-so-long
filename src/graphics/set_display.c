@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/18 15:12:27 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/26 14:23:32 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 15:50:03 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,19 +48,19 @@ int	load_textures(t_params *params)
 	params->player_img = mlx_xpm_file_to_image(params->mlx,
 			"./textures/player.xpm", &width, &height);
 	if (!params->player_img)
-		return (0);
+		return (cleanup(params), 0);
 	params->wall_img = mlx_xpm_file_to_image(params->mlx,
 			"./textures/wall.xpm", &width, &height);
 	if (!params->wall_img)
-		return (0);
+		return (cleanup(params), 0);
 	params->collectible_img = mlx_xpm_file_to_image(params->mlx,
 			"./textures/collectible.xpm", &width, &height);
 	if (!params->collectible_img)
-		return (0);
+		return (cleanup(params), 0);
 	params->exit_img = mlx_xpm_file_to_image(params->mlx,
 			"./textures/exit.xpm", &width, &height);
 	if (!params->exit_img)
-		return (0);
+		return (cleanup(params), 0);
 	return (1);
 }
 
@@ -79,7 +79,8 @@ void	draw_map(t_params *params, size_t y, size_t x)
 			else if (params->map->map[y][x] == 'C')
 				mlx_put_image_to_window(params->mlx, params->win,
 					params->collectible_img, x * 80, y * 80);
-			else if (params->map->map[y][x] == 'E')
+			else if (params->map->exit_x == (int)x
+				&& params->map->exit_y == (int)y && params->map->c == 0)
 				mlx_put_image_to_window(params->mlx, params->win,
 					params->exit_img, x * 80, y * 80);
 			else if (params->map->map[y][x] == 'P')
