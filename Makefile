@@ -8,6 +8,7 @@ SRCDIR = src
 OBJDIR = obj
 INCDIR = include
 LIBFTDIR = lib/libft/
+MLXDIR	= lib/minilibx-linux
 
 CHECKERDIR = $(SRCDIR)/map_checker/
 UTILSDIR = $(SRCDIR)/utils/
@@ -41,6 +42,7 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ)
+	@ cd $(MLXDIR) && make
 	@ cd $(LIBFTDIR) && make
 	@ $(CC) -o $(NAME) $(OBJ) -L./lib/libft -lft $(LFLAGS)
 	@ echo "SO_LONG $(GREEN)READY$(RESET)"
