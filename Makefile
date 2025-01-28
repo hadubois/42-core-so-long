@@ -3,6 +3,7 @@ NAME = so_long
 SRCDIR = src
 OBJDIR = obj
 INCDIR = include
+LIBFTDIR = ./lib/libft/
 
 CHECKERDIR = $(SRCDIR)/map_checker/
 UTILSDIR = $(SRCDIR)/utils/
@@ -36,6 +37,7 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ)
+	@cd ./lib/libft/make
 	$(CC) -o $(NAME) $(OBJ) -Llib -lft $(LFLAGS)
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
