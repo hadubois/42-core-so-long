@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/16 14:28:34 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/26 13:47:44 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 09:41:31 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,8 @@
 # include <unistd.h>
 # include <stdio.h>
 # include <fcntl.h>
-# include "../minilibx-linux/mlx.h"
-# include "libft.h"
-# include "get_next_line.h"
-# include "ft_printf.h"
+# include "../lib/minilibx-linux/mlx.h"
+# include "../lib/libft/include/libft.h"
 
 typedef struct s_map
 {

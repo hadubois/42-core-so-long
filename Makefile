@@ -3,7 +3,7 @@ NAME = so_long
 SRCDIR = src
 OBJDIR = obj
 INCDIR = include
-LIBFTDIR = ./lib/libft/
+LIBFTDIR = lib/libft/
 
 CHECKERDIR = $(SRCDIR)/map_checker/
 UTILSDIR = $(SRCDIR)/utils/
@@ -19,7 +19,7 @@ OBJ = $(SRC:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -g
-LFLAGS = -L./minilibx-linux -lmlx -lXext -lX11 -lm
+LFLAGS = -L./lib/minilibx-linux -lmlx -lXext -lX11 -lm
 
 UNAME := $(shell uname)
 ifeq ($(UNAME), Darwin)
@@ -37,8 +37,8 @@ endif
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	@cd ./lib/libft/make
-	$(CC) -o $(NAME) $(OBJ) -Llib -lft $(LFLAGS)
+	@ cd $(LIBFTDIR) && echo "///////////////////////////in////////////\n\n" && make
+	$(CC) -o $(NAME) $(OBJ) -L./lib/libft -lft $(LFLAGS)
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(@D)
